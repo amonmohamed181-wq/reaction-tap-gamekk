@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>الدفع لإزالة الإعلانات</h2>
+<p>ادفع <b>{{ fee }} ج</b> على رقم الكاش <b>{{ cash }}</b> ثم أدخل بيانات التحويل:</p>
+{% if existing %}
+  <p class="note">يوجد طلب دفع قيد الانتظار.</p>
+{% endif %}
+<form method="post" class="form">
+  <label>الرقم المحول منه</label>
+  <input name="from_number" required>
+  <label>رقم/ملاحظة التحويل (اختياري)</label>
+  <input name="ref">
+  <button class="btn">إرسال طلب الدفع</button>
+</form>
+{% endblock %}

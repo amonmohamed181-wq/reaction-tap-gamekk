@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>قائمة الفائزين</h2>
+<table class="table">
+  <tr><th>الاسم</th><th>رقم</th><th>المبلغ</th><th>تاريخ</th></tr>
+  {% for u,pr in winners %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td>{{ u.phone }}</td>
+      <td>{{ pr.amount }} ج</td>
+      <td>{{ pr.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">لا يوجد فائزون حتى الآن</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

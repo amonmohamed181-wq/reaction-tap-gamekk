@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>لوحة الأدمن</h2>
+<p>عدد اللاعبين: {{ users_count }} / {{ max_players }}</p>
+
+<h3>طلبات الدفع المعلقة</h3>
+<table class="table">
+  <tr><th>لاعب</th><th>من رقم</th><th>إلى رقم</th><th>مبلغ</th><th>مرجع</th><th>تاريخ</th><th>إجراءات</th></tr>
+  {% for p in pending_pay %}
+    <tr>
+      <td>{{ p.user.name }} ({{ p.user.phone }})</td>
+      <td>{{ p.from_cash_number }}</td>
+      <td>{{ p.to_cash_number }}</td>
+      <td>{{ p.amount }}</td>
+      <td>{{ p.ref_code or '-' }}</td>
+      <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <form method="post" action="{{ url_for('approve_payment', pid=p.id) }}" style="display:inline"><button class="btn">موافقة</button></form>
+        <form method="post" action="{{ url_for('reject_payment', pid=p.id) }}" style="display:inline"><button class="btn outline">رفض</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">لا توجد طلبات</td></tr>
+  {% endfor %}
+</table>
+
+<h3>طلبات الجوائز المعلقة</h3>
+<table class="table">
+  <tr><th>لاعب</th><th>رقم الكاش</th><th>المبلغ</th><th>تاريخ</th><th>إجراءات</th></tr>
+  {% for r in pending_prize %}
+    <tr>
+      <td>{{ r.user.name }} ({{ r.user.phone }})</td>
+      <td>{{ r.cash_number }}</td>
+      <td>{{ r.amount }}</td>
+      <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <form method="post" action="{{ url_for('approve_prize', rid=r.id) }}" style="display:inline"><button class="btn">اعتماد</button></form>
+        <form method="post" action="{{ url_for('reject_prize', rid=r.id) }}" style="display:inline"><button class="btn outline">رفض</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">لا توجد طلبات</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

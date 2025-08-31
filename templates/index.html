@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>مسابقة الأسئلة</h1>
+  <p>سجل وادفع <b>{{ fee }} ج</b> على رقم الكاش <b>{{ cash }}</b> لإزالة الإعلانات وفتح زر <b>ابدأ المسابقة</b>.</p>
+  <div class="cards">
+    <a class="btn" href="{{ url_for('register') }}">تسجيل جديد</a>
+    <a class="btn outline" href="{{ url_for('login') }}">تسجيل دخول</a>
+  </div>
+  <p class="note">الحد الأقصى {{ maxp }} لاعب.</p>
+</div>
+{% endblock %}

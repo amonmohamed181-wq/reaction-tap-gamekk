@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>طلب استلام الجائزة ({{ prize }} ج)</h2>
+<form method="post" class="form">
+  <label>ادخل رقم الكاش لاستلام المبلغ</label>
+  <input name="cash_num" required>
+  <button class="btn">إرسال طلب الجائزة</button>
+</form>
+{% endblock %}

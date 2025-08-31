@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>صفحة الانتظار</h2>
+<p>حالة الدفع: <b>{{ pay_status }}</b></p>
+{% if can_start %}
+  <a class="btn" href="{{ url_for('game') }}">ابدأ المسابقة</a>
+{% else %}
+  <button class="btn disabled" disabled>ابدأ المسابقة</button>
+  <p class="note">لن يعمل زر البدء إلا بعد موافقة الأدمن.</p>
+  <a class="btn outline" href="{{ url_for('payment') }}">ادخال بيانات الدفع</a>
+{% endif %}
+{% endblock %}

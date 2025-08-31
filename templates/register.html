@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>تسجيل لاعب جديد</h2>
+<form method="post" class="form">
+  <label>الاسم</label>
+  <input name="name" required>
+  <label>رقم الموبايل</label>
+  <input name="phone" required>
+  <label>كلمة المرور</label>
+  <input name="password" type="password" required>
+  <button class="btn">تسجيل</button>
+</form>
+{% endblock %}

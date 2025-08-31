@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>سؤال {{ index }} / {{ total }}</h2>
+<div class="card">
+  <div class="qtext">{{ question.q }}</div>
+  <div class="qmeta">الأخطاء: {{ current_user.mistakes }} / {{ max_mistakes }}</div>
+  <div class="timer">الوقت المتبقي: <span id="timer">{{ per_q_seconds }}</span> ثانية</div>
+
+  <form method="post" id="choiceForm">
+    <input type="hidden" name="choice" id="choiceInput" value="">
+    <div class="choices">
+      <button class="choice" type="button" data-choice="1">{{ question.a1 }}</button>
+      <button class="choice" type="button" data-choice="2">{{ question.a2 }}</button>
+      <button class="choice" type="button" data-choice="3">{{ question.a3 }}</button>
+      <button class="choice" type="button" data-choice="4">{{ question.a4 }}</button>
+    </div>
+  </form>
+</div>
+
+<script>
+let timeLeft = {{ per_q_seconds }};
+const timerEl = document.getElementById("timer");
+const choiceInput = document.getElementById("choiceInput");
+const form = document.getElementById("choiceForm");
+const buttons = document.querySelectorAll(".choice");
+
+buttons.forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const ch = b.dataset.choice;
+    choiceInput.value = ch;
+    form.submit();
+  });
+});
+
+const t = setInterval(()=>{
+  timeLeft -= 1;
+  timerEl.textContent = timeLeft;
+  if(timeLeft <= 0){
+    clearInterval(t);
+    // لا جواب => submit بدون choice (سيعامل كخطأ على السيرفر)
+    form.submit();
+  }
+}, 1000);
+</script>
+{% endblock %}
